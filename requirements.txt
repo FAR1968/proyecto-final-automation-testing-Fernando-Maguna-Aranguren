@@ -1,0 +1,12 @@
+# Framework de testing
+pytest==8.3.4
+pytest-html==4.1.1
+
+# Selenium WebDriver
+selenium==4.27.1
+
+# HTTP para tests de API
+requests==2.32.3
+
+# Utilidades (opcionales pero recomendadas)
+python-dateutil==2.9.0

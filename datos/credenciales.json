@@ -1,0 +1,9 @@
+{
+  "base_url": "https://www.saucedemo.com/",
+  "usuario_valido": "standard_user",
+  "password_valido": "secret_sauce",
+  "usuario_bloqueado": "locked_out_user",
+  "usuario_problema": "problem_user",
+  "usuario_invalido": "usuario_inexistente",
+  "password_invalido": "contrasena_incorrecta"
+}

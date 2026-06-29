@@ -1,0 +1,84 @@
+name: CI - Automatizacion de Pruebas
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  tests:
+    name: Ejecutar Suite de Pruebas
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Checkout del codigo
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      # 2. Configurar Python
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # 3. Instalar dependencias del proyecto
+      - name: Instalar dependencias
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      # 4. Instalar Google Chrome (para Selenium)
+      - name: Instalar Google Chrome
+        run: |
+          wget -q -O - https://dl.google.com/linux/linux_signing_key.pub | sudo apt-key add -
+          sudo sh -c 'echo "deb [arch=amd64] http://dl.google.com/linux/chrome/deb/ stable main" >> /etc/apt/sources.list.d/google-chrome.list'
+          sudo apt-get update -y
+          sudo apt-get install -y google-chrome-stable
+
+      # 5. Ejecutar tests de API (no requieren browser)
+      - name: Ejecutar tests de API
+        run: |
+          pytest tests/test_api_jsonplaceholder.py -v \
+            --html=reports/reporte_api.html \
+            --self-contained-html \
+            -m "api"
+        continue-on-error: true
+
+      # 6. Ejecutar tests de UI con Selenium (headless)
+      - name: Ejecutar tests de UI
+        run: |
+          pytest tests/test_ui_saucedemo.py -v \
+            --html=reports/reporte_ui.html \
+            --self-contained-html \
+            -m "smoke"
+        continue-on-error: true
+
+      # 7. Ejecutar suite completa con reporte unificado
+      - name: Ejecutar suite completa
+        run: |
+          pytest --html=reports/reporte.html --self-contained-html
+        continue-on-error: true
+
+      # 8. Subir reportes como artefactos
+      - name: Subir reportes HTML
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reportes-de-pruebas
+          path: |
+            reports/reporte.html
+            reports/reporte_api.html
+            reports/reporte_ui.html
+            reports/screenshots/
+            reports/test_execution.log
+          retention-days: 30
+
+      # 9. Subir screenshots de fallos (si los hay)
+      - name: Subir screenshots de fallos
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots-fallos
+          path: reports/screenshots/
+          retention-days: 30

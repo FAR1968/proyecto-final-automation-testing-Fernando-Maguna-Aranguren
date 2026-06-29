@@ -1,0 +1,6 @@
+usuario,password,escenario,resultado_esperado
+standard_user,secret_sauce,login_valido,exitoso
+locked_out_user,secret_sauce,usuario_bloqueado,error
+usuario_inexistente,contrasena_mal,credenciales_invalidas,error
+standard_user,contrasena_mal,password_incorrecto,error
+,secret_sauce,usuario_vacio,error

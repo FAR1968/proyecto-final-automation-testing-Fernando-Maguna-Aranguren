@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+*.pyo
+.Python
+env/
+venv/
+.venv/
+ENV/
+
+# pytest / test outputs
+.pytest_cache/
+reports/reporte.html
+reports/test_execution.log
+reports/screenshots/*.png
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Cobertura de codigo
+.coverage
+htmlcov/

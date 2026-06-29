@@ -1,0 +1,6 @@
+nombre,apellido,codigo_postal,escenario
+Fernando,Maguna,3560,datos_completos
+Ana,Perez,1000,datos_completos
+,Garcia,2000,nombre_vacio
+Juan,,3000,apellido_vacio
+Carlos,Lopez,,cp_vacio
